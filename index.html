@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BabyCare Store</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#fff7f9;}
+
+/* ================= HEADER ================= */
+header{
+    background:#ffd6e0;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav a{
+    margin:8px;
+    text-decoration:none;
+    color:black;
+    cursor:pointer;
+}
+
+/* ================= PAGES ================= */
+.page{display:none;padding:20px;}
+.active{display:block;}
+
+/* ================= HERO ================= */
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(to right,#ffe4ec,#fff);
+}
+
+.hero h1{font-size:40px;color:#ff4d88;}
+.hero p{margin-top:10px;}
+.hero button{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#ff85a2;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+
+/* ================= FEATURES ================= */
+.features{
+    display:flex;
+    justify-content:space-around;
+    padding:40px 20px;
+}
+
+.feature{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    width:30%;
+    text-align:center;
+}
+
+/* ================= CATEGORY ================= */
+.categories{text-align:center;padding:40px;}
+.category-grid{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+}
+
+.category img{
+    width:300px;height:300px;
+    border-radius:12px;
+    object-fit:cover;
+    cursor:pointer;
+}
+
+/* ================= CTA ================= */
+.cta{
+    text-align:center;
+    padding:50px;
+    background:#ffd6e0;
+}
+
+/* ================= PRODUCTS ================= */
+.products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.card{
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card button{
+    margin-top:10px;
+    padding:8px;
+    background:#ff85a2;
+    color:white;
+    border:none;
+}
+
+/* ================= CART ================= */
+.cart-item{
+    background:white;
+    padding:10px;
+    margin:10px 0;
+}
+
+/* ================= CONTACT ================= */
+.contact{
+    display:flex;
+    flex-direction:rows;
+    gap:10px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    .features{flex-direction:column;gap:20px;}
+    .feature{width:100%;}
+    .category-grid{flex-direction:column;align-items:center;}
+    .products{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:480px){
+    .products{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🍼 BabyCare</h2>
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('products')">Products</a>
+        <a onclick="showPage('cart')">Cart (<span id="count">0</span>)</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+<section class="hero">
+    <h1>Welcome to BabyCare</h1>
+    <p>Soft, Safe & Adorable Products 💖</p>
+    <button onclick="showPage('products')">Shop Now</button>
+</section>
+
+<section class="features">
+    <div class="feature">👶 Premium Quality</div>
+    <div class="feature">🚚 Fast Delivery</div>
+    <div class="feature">💖 Trusted by Parents</div>
+</section>
+
+<section class="categories">
+    <h2>Shop by Category</h2>
+    <div class="category-grid">
+        <img src="images/baby-dress.webp" onclick="showPage('products')">
+        <img src="images/toy.webp" onclick="showPage('products')">
+        <img src="images/shoes.webp" onclick="showPage('products')">
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Give Your Baby the Best 💕</h2>
+    <button onclick="showPage('products')">Explore Products</button>
+</section>
+
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="page">
+    <h2>Products</h2>
+    <div class="products" id="product-list"></div>
+</div>
+
+<!-- CART -->
+<div id="cart" class="page">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <h3 id="total"></h3>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+    <h2>Contact</h2>
+    <div class="contact">
+        <input placeholder="Name">
+        <input placeholder="Email">
+        <textarea placeholder="Message"></textarea>
+        <button>Send</button>
+    </div>
+</div>
+
+<script>
+
+/* PRODUCTS */
+let products=[
+{id:1,name:"Baby Dress",price:499,img:"baby dress.webp"},
+{id:2,name:"Soft Toy",price:299,img:"soft toy.webp"},
+{id:3,name:"Shoes",price:699,img:"shoes.jpg"},
+{id:4,name:"Bottle",price:199,img:"bottle.jpg"},
+{id:5,name:"Blanket",price:899,img:"blanket.jpg"},
+{id:6,name:"Diapers",price:999,img:"diaper.jpg"}
+];
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+function showPage(p){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(p).classList.add("active");
+}
+
+function displayProducts(){
+let c=document.getElementById("product-list");
+c.innerHTML="";
+products.forEach(p=>{
+c.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<p>₹${p.price}</p>
+<button onclick="addToCart(${p.id})">Add</button>
+</div>`;
+});
+}
+
+function addToCart(id){
+let item=cart.find(p=>p.id===id);
+if(item){item.qty++;}
+else{
+let prod=products.find(p=>p.id===id);
+cart.push({...prod,qty:1});
+}
+updateCart();
+}
+
+function updateCart(){
+localStorage.setItem("cart",JSON.stringify(cart));
+document.getElementById("count").innerText=cart.length;
+displayCart();
+}
+
+function displayCart(){
+let c=document.getElementById("cart-items");
+c.innerHTML="";
+let total=0;
+
+cart.forEach(i=>{
+total+=i.price*i.qty;
+c.innerHTML+=`
+<div class="cart-item">
+<h4>${i.name}</h4>
+<p>₹${i.price} x ${i.qty}</p>
+<button onclick="changeQty(${i.id},1)">+</button>
+<button onclick="changeQty(${i.id},-1)">-</button>
+</div>`;
+});
+
+document.getElementById("total").innerText="Total: ₹"+total;
+}
+
+function changeQty(id,chg){
+let item=cart.find(p=>p.id===id);
+item.qty+=chg;
+if(item.qty<=0){
+cart=cart.filter(p=>p.id!==id);
+}
+updateCart();
+}
+
+function checkout(){
+if(cart.length===0){alert("Cart empty");return;}
+alert("Order placed!");
+cart=[];
+updateCart();
+}
+
+displayProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
